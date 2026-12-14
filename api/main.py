@@ -11,7 +11,7 @@ from src.rag_cadena import ServicioRAG, obtener_servicio_rag
 logging.basicConfig(level=logging.INFO)
 
 app = FastAPI(
-    title="Copiloto de YouTube",
+    title="Coguionista de YouTube",
     version="1.0.0",
     description="Asistente RAG para planificar guiones, títulos, SEO y retención.",
 )
@@ -21,7 +21,7 @@ registrar(app)
 @app.get("/", tags=["sistema"], summary="Bienvenida")
 def bienvenida():
     return {
-        "respuesta": "Bienvenido al Copiloto de YouTube. Consulta /docs para ver la API."
+        "respuesta": "Bienvenido al Coguionista de YouTube. Consulta /docs para ver la API."
     }
 
 
@@ -40,8 +40,8 @@ def obtener_rag() -> ServicioRAG:
 
 @app.post(
     "/consulta",
-    tags=["copiloto"],
-    summary="Consulta el conocimiento del Copiloto de YouTube",
+    tags=["coguionista"],
+    summary="Consulta el conocimiento del Coguionista de YouTube",
     response_model=Respuesta,
 )
 def consulta(

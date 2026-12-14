@@ -8,7 +8,7 @@ from src.config import ConfiguracionError
 from src.prevencion_prompt_inyection import IntentoDeInyeccionError
 from src.rag_indexer import VectorStoreVacio
 
-logger = logging.getLogger("copiloto.api")
+logger = logging.getLogger("coguionista.api")
 CODIGOS_HTTP = {404: "no_encontrado", 405: "metodo_no_permitido"}
 
 
