@@ -95,6 +95,39 @@ recibidas de la API. El backend permite los orígenes locales de Vite; se pueden
 cambiar con `CORS_ORIGINS` en `.env`. Si la URL de la API es distinta, copia
 `frontend/.env.example` a `frontend/.env.local` y define `VITE_API_URL`.
 
+## Ejecutar con Docker Compose
+
+Requiere Docker Desktop con Docker Compose. Desde la raíz del proyecto, asegúrate
+de tener `.env` con `GEMINI_API_KEY` configurada. El archivo no se copia en las
+imágenes; Compose lo entrega únicamente al servicio de API.
+
+El índice creado localmente en `data/vectorstore_youtube/` se monta en el
+contenedor junto con `logs/`, por lo que ambos persisten en el equipo. Si el
+índice aún no existe o está vacío, créalo una vez con:
+
+```powershell
+docker compose run --build --rm api python -m src.rag_indexer
+```
+
+La indexación usa Gemini Embeddings y puede consumir cuota. Después, construye e
+inicia ambos servicios:
+
+```powershell
+docker compose up --build -d
+```
+
+Abre la interfaz en `http://localhost:8080` y la documentación de la API en
+`http://127.0.0.1:8000/docs`. Nginx sirve React y reenvía las peticiones `/api/`
+a FastAPI. Para detener los servicios:
+
+```powershell
+docker compose down
+```
+
+Los datos del índice y los registros permanecen en `data/vectorstore_youtube/`
+y `logs/` al detener Compose. Las consultas reales llaman a Gemini y pueden
+consumir cuota.
+
 ## Arquitectura y decisiones
 
 Consulta [docs/arquitectura.md](docs/arquitectura.md) para ver los diagramas de

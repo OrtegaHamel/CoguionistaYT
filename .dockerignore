@@ -1,0 +1,14 @@
+.git/
+.pytest_cache/
+.venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+data/
+logs/
+frontend/
+tests/

@@ -119,6 +119,25 @@ La interfaz React envía preguntas a `POST /consulta`. El backend acepta los
 orígenes locales `http://localhost:5173` y `http://127.0.0.1:5173` mediante CORS;
 la lista se configura con `CORS_ORIGINS`.
 
+### Ejecución con Docker Compose
+
+```mermaid
+flowchart LR
+    B[Navegador] -->|:8080| N[Nginx<br/>contenedor frontend]
+    N -->|/api/*| API[FastAPI<br/>contenedor api :8000]
+    API --> CHROMA[(data/vectorstore_youtube<br/>montado desde el host)]
+    API --> LOGS[(logs/<br/>montado desde el host)]
+    API --> GEMINI[Gemini API]
+```
+
+Compose construye imágenes separadas para FastAPI y React. Nginx sirve los
+archivos estáticos y reenvía `/api/` al servicio `api` dentro de la red privada
+de Compose; así el navegador usa el mismo origen y no necesita conocer la
+dirección interna del contenedor. `VITE_API_URL=/api` se define solo durante la
+compilación de la imagen frontend. La clave de Gemini se inyecta desde `.env`
+únicamente en el contenedor API. El índice Chroma y `logs/` se montan desde el
+equipo anfitrión para conservar los datos entre reinicios.
+
 ## Observabilidad
 
 Cada consulta procesada agrega una línea JSON en `logs/consultas.jsonl` con
