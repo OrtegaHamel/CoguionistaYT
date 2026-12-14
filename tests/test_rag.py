@@ -1,16 +1,21 @@
+import hashlib
 from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
+from langchain_core.embeddings import Embeddings
 from langchain_core.documents import Document
+from langchain_core.prompts import ChatPromptTemplate
 
 from api.main import app, obtener_rag
 from src.prevencion_prompt_inyection import IntentoDeInyeccionError
+from src.prompts import PROMPT_RAG
 from src.rag_cadena import ServicioRAG
 from src.rag_indexer import (
     buscar_similares,
     cargar_documentos,
     dividir_documentos,
+    indexar_corpus,
     mostrar_resultados_busqueda,
 )
 
@@ -37,6 +42,21 @@ class ModeloFalso:
         )
 
 
+class EmbeddingsDeterministas(Embeddings):
+    def _vector(self, texto):
+        digest = hashlib.sha256(texto.encode("utf-8")).digest()
+        return [
+            int.from_bytes(digest[indice : indice + 2], "big") / 65535
+            for indice in range(0, len(digest), 2)
+        ]
+
+    def embed_documents(self, texts):
+        return [self._vector(texto) for texto in texts]
+
+    def embed_query(self, text):
+        return self._vector(text)
+
+
 def test_corpus_se_divide_y_conserva_la_fuente():
     documentos = cargar_documentos()
     chunks = dividir_documentos(documentos, chunk_size=200, chunk_overlap=20)
@@ -47,6 +67,20 @@ def test_corpus_se_divide_y_conserva_la_fuente():
         documento.metadata["fuente"] for documento in documentos
     }
     assert all(chunk.page_content.strip() for chunk in chunks)
+
+
+def test_prompt_langchain_separa_roles_system_y_human():
+    assert isinstance(PROMPT_RAG, ChatPromptTemplate)
+
+    mensajes = PROMPT_RAG.format_messages(
+        contexto="[1] (titulos.txt) Un título claro comunica el tema.",
+        pregunta="¿Cómo escribir un título?",
+    )
+
+    assert [mensaje.type for mensaje in mensajes] == ["system", "human"]
+    assert "Cita la fuente" in mensajes[0].content
+    assert "<contexto>" in mensajes[1].content
+    assert "¿Cómo escribir un título?" in mensajes[1].content
 
 
 def test_busqueda_imprime_chunks_recuperados_y_respeta_k(capsys):
@@ -65,6 +99,40 @@ def test_busqueda_imprime_chunks_recuperados_y_respeta_k(capsys):
     assert "FRAGMENTOS RECUPERADOS (1)" in salida
     assert "Fuente: titulos.txt" in salida
     assert documento.page_content in salida
+
+
+def test_chroma_persistente_busca_y_reindexa_sin_duplicar(tmp_path, monkeypatch):
+    documentos = [
+        Document(
+            page_content="Un título claro comunica el tema del video.",
+            metadata={"fuente": "titulos.txt"},
+        ),
+        Document(
+            page_content="Un gancho inicial captura la atención.",
+            metadata={"fuente": "retencion.txt"},
+        ),
+    ]
+    monkeypatch.setattr(
+        "src.rag_indexer.obtener_embeddings",
+        lambda: EmbeddingsDeterministas(),
+    )
+    ruta_indice = tmp_path / "chroma"
+
+    primero = indexar_corpus(documentos, ruta_indice)
+    ids_iniciales = set(primero.get()["ids"])
+    segundo = indexar_corpus(documentos, ruta_indice)
+    ids_tras_reindexar = set(segundo.get()["ids"])
+    resultados = buscar_similares(
+        segundo,
+        documentos[0].page_content,
+        k=1,
+    )
+
+    assert len(ids_iniciales) == 2
+    assert ids_tras_reindexar == ids_iniciales
+    assert len(segundo.get()["ids"]) == 2
+    assert resultados[0].page_content == documentos[0].page_content
+    assert resultados[0].metadata["fuente"] == "titulos.txt"
 
 
 @pytest.mark.parametrize(
