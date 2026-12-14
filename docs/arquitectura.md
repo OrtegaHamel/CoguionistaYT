@@ -114,6 +114,18 @@ python -m src.rag_indexer --buscar "¿Qué hace un buen título para YouTube?" -
 El comando calcula el embedding de la pregunta con Gemini y consulta Chroma; por
 eso puede consumir cuota de embeddings, aunque no invoca el modelo de chat.
 
+## Observabilidad
+
+Cada consulta procesada agrega una línea JSON en `logs/consultas.jsonl` con
+timestamp UTC, pregunta, latencia por etapa, tokens de entrada y salida, costo
+estimado de generación, fuentes y versión del prompt. No se guarda el texto de la
+respuesta. La pregunta sí queda en el registro local, así que no debe contener
+secretos ni datos sensibles. Los archivos reales de log están excluidos de Git.
+
+Las tarifas base de referencia son USD 0.30 por millón de tokens de entrada y
+USD 2.50 por millón de salida; se pueden configurar según el modelo y los precios
+vigentes. La estimación no incluye el costo de embeddings.
+
 ## Seguridad y pruebas
 
 La pregunta se valida antes de la búsqueda. Los documentos recuperados se vuelven

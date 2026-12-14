@@ -27,8 +27,8 @@ K_POR_DEFECTO = int(os.getenv("K_POR_DEFECTO", "4"))
 K_MAXIMO = 8
 TIPO_BUSQUEDA = os.getenv("TIPO_BUSQUEDA", "similarity")
 
-TARIFA_ENTRADA_X1M = os.getenv("GEMINI_INPUT_USD_PER_1M")
-TARIFA_SALIDA_X1M = os.getenv("GEMINI_OUTPUT_USD_PER_1M")
+TARIFA_ENTRADA_X1M = float(os.getenv("GEMINI_INPUT_USD_PER_1M") or "0.30")
+TARIFA_SALIDA_X1M = float(os.getenv("GEMINI_OUTPUT_USD_PER_1M") or "2.50")
 
 
 def verificar_api_key() -> None:

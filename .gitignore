@@ -16,8 +16,8 @@ __pycache__/
 data/vectorstore_youtube/
 chroma_db/
 
-# Registros generados en ejecución (latencia, costos, trazas del agente)
-logs/
+# Registros generados en ejecución (pueden contener preguntas de usuarios)
+/logs/
 *.jsonl
 !docs/**/*.jsonl
 
@@ -31,3 +31,8 @@ Thumbs.db
 *.log
 
 credenciales.json
+
+# Mantener solo el ejemplo sintético versionado; los registros reales siguen ignorados.
+!/logs/
+/logs/*
+!/logs/registro_rag.ejemplo.jsonl

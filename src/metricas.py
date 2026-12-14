@@ -3,6 +3,7 @@ import logging
 import time
 from collections.abc import Generator
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 
 from src import config
@@ -28,9 +29,6 @@ def resumir_uso(usage_metadata: dict | None) -> tuple[dict | None, float | None]
         "salida": int(usage_metadata.get("output_tokens", 0)),
         "total": int(usage_metadata.get("total_tokens", 0)),
     }
-    if config.TARIFA_ENTRADA_X1M is None or config.TARIFA_SALIDA_X1M is None:
-        return tokens, None
-
     costo = (
         tokens["entrada"] * float(config.TARIFA_ENTRADA_X1M)
         + tokens["salida"] * float(config.TARIFA_SALIDA_X1M)
@@ -38,7 +36,7 @@ def resumir_uso(usage_metadata: dict | None) -> tuple[dict | None, float | None]
     return tokens, round(costo, 8)
 
 
-def guardar_jsonl(registro: dict, nombre_archivo: str = "registro_rag.jsonl") -> Path:
+def guardar_jsonl(registro: dict, nombre_archivo: str = "consultas.jsonl") -> Path:
     config.CARPETA_LOGS.mkdir(parents=True, exist_ok=True)
     ruta = config.CARPETA_LOGS / nombre_archivo
     with ruta.open("a", encoding="utf-8") as archivo:
@@ -47,13 +45,22 @@ def guardar_jsonl(registro: dict, nombre_archivo: str = "registro_rag.jsonl") ->
 
 
 def registrar_consulta(
-    pregunta: str, respuesta: str, resultado: dict
+    pregunta: str, resultado: dict
 ) -> None:
+    metricas = resultado["metricas"]
+    tokens = metricas.get("tokens") or {}
     registro = {
-        "pregunta_len": len(pregunta),
-        "respuesta_len": len(respuesta),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "pregunta": pregunta,
         "fuentes": resultado["fuentes"],
-        **resultado["metricas"],
+        "tiempo_ms": metricas["tiempo_ms"],
+        "tiempo_total_ms": metricas["tiempo_total_ms"],
+        "tokens_entrada": tokens.get("entrada"),
+        "tokens_salida": tokens.get("salida"),
+        "costo_estimado_usd": metricas["costo_estimado_usd"],
+        "k": metricas["k"],
+        "chunks_descartados": metricas["chunks_descartados"],
+        "version_prompt": metricas["version_prompt"],
     }
     try:
         guardar_jsonl(registro)

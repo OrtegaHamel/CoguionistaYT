@@ -1,4 +1,6 @@
+import json
 import hashlib
+from datetime import datetime
 from types import SimpleNamespace
 
 import pytest
@@ -9,6 +11,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 from api.main import app, obtener_rag
 from src.prevencion_prompt_inyection import IntentoDeInyeccionError
+from src.metricas import registrar_consulta, resumir_uso
 from src.prompts import PROMPT_RAG
 from src.rag_cadena import ServicioRAG
 from src.rag_indexer import (
@@ -133,6 +136,48 @@ def test_chroma_persistente_busca_y_reindexa_sin_duplicar(tmp_path, monkeypatch)
     assert len(segundo.get()["ids"]) == 2
     assert resultados[0].page_content == documentos[0].page_content
     assert resultados[0].metadata["fuente"] == "titulos.txt"
+
+
+def test_registro_jsonl_agrega_fecha_pregunta_y_metricas(tmp_path, monkeypatch):
+    monkeypatch.setattr("src.metricas.config.CARPETA_LOGS", tmp_path)
+    resultado = {
+        "fuentes": ["titulos.txt"],
+        "metricas": {
+            "tiempo_ms": {"busqueda": 12.5, "generacion": 45.0},
+            "tiempo_total_ms": 57.5,
+            "tokens": {"entrada": 100, "salida": 20, "total": 120},
+            "costo_estimado_usd": 0.00008,
+            "k": 3,
+            "chunks_descartados": 0,
+            "version_prompt": "test_v1",
+        },
+    }
+
+    registrar_consulta("Pregunta de prueba", resultado)
+    registrar_consulta("Pregunta de prueba", resultado)
+
+    lineas = (tmp_path / "consultas.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lineas) == 2
+    registro = json.loads(lineas[0])
+    datetime.fromisoformat(registro["timestamp"])
+    assert registro["pregunta"] == "Pregunta de prueba"
+    assert registro["tiempo_ms"] == {"busqueda": 12.5, "generacion": 45.0}
+    assert registro["tokens_entrada"] == 100
+    assert registro["tokens_salida"] == 20
+    assert registro["costo_estimado_usd"] == 0.00008
+    assert "respuesta" not in registro
+
+
+def test_costo_estimado_usa_tarifas_y_tokens_configurados(monkeypatch):
+    monkeypatch.setattr("src.metricas.config.TARIFA_ENTRADA_X1M", 0.30)
+    monkeypatch.setattr("src.metricas.config.TARIFA_SALIDA_X1M", 2.50)
+
+    tokens, costo = resumir_uso(
+        {"input_tokens": 100, "output_tokens": 20, "total_tokens": 120}
+    )
+
+    assert tokens == {"entrada": 100, "salida": 20, "total": 120}
+    assert costo == 0.00008
 
 
 @pytest.mark.parametrize(

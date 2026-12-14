@@ -65,9 +65,12 @@ class ServicioRAG:
             if respuesta_modelo is not None
             else SIN_INFORMACION
         )
-        tokens, costo = resumir_uso(
-            getattr(respuesta_modelo, "usage_metadata", None)
-        )
+        if respuesta_modelo is None:
+            tokens, costo = {"entrada": 0, "salida": 0, "total": 0}, 0.0
+        else:
+            tokens, costo = resumir_uso(
+                getattr(respuesta_modelo, "usage_metadata", None)
+            )
         resultado = {
             "respuesta": respuesta,
             "fuentes": fuentes_unicas(citas),
@@ -83,7 +86,7 @@ class ServicioRAG:
             },
         }
         if self.registrar:
-            registrar_consulta(pregunta, respuesta, resultado)
+            registrar_consulta(pregunta, resultado)
         return resultado
 
     def invoke(self, pregunta: str) -> tuple[str, list[str]]:

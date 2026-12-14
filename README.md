@@ -2,8 +2,7 @@
 
 Asistente en español para apoyar a creadores con títulos, guiones, SEO y
 retención de audiencia. Recupera información del corpus local y genera respuestas
-con citas a los documentos fuente. La estructura sigue el patrón modular del
-proyecto `brujula-viajes`: configuración, cliente Gemini, indexador RAG, servicio,
+con citas a los documentos fuente. La estructura sigue un patrón modular: configuración, cliente Gemini, indexador RAG, servicio,
 utilidades y API FastAPI.
 
 ## Requisitos
@@ -40,6 +39,15 @@ La indexación llama al servicio de embeddings de Gemini y guarda el índice en
 .\.venv\Scripts\python.exe -m src.rag_indexer --inspeccionar
 ```
 
+Para probar la búsqueda semántica y ver completos los fragmentos recuperados:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.rag_indexer --buscar "¿Qué hace un buen título para YouTube?" --k 3
+```
+
+Esta búsqueda usa Gemini Embeddings y puede consumir cuota; no llama al modelo de
+chat.
+
 ## Iniciar la API
 
 ```powershell
@@ -58,9 +66,20 @@ acepta:
 ```
 
 La respuesta contiene el texto generado, las fuentes, las citas y métricas de
-latencia y tokens. El costo estimado se incluye solo si se configuran las tarifas
-opcionales en `.env`. Las métricas se guardan en `logs/registro_rag.jsonl` sin
-almacenar el texto de las preguntas ni las respuestas.
+latencia y tokens. Cada consulta agrega una línea a `logs/consultas.jsonl` con
+fecha UTC, pregunta, latencia por etapa, tokens de entrada/salida y costo
+estimado de generación. La plantilla usa tarifas de referencia de USD 0.30/2.50
+por millón de tokens; ajústalas a los precios vigentes para el modelo elegido.
+El cálculo no incluye embeddings. El registro guarda la pregunta, pero no la
+respuesta; evita incluir datos sensibles y revisa el archivo antes de compartirlo.
+Los registros reales se mantienen fuera de Git; `logs/registro_rag.ejemplo.jsonl`
+es solo una muestra sintética.
+
+## Arquitectura y decisiones
+
+Consulta [docs/arquitectura.md](docs/arquitectura.md) para ver los diagramas de
+arquitectura y del flujo de consulta, así como la justificación de la cadena,
+RAG, modelo, tamaño de fragmento y cantidad de resultados recuperados.
 
 ## Pruebas
 
