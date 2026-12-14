@@ -12,8 +12,8 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Vector store local: se regenera con `python -m src.rag_indexer`
-# (si tu profesor te pide entregar la base ya indexada, quita esta línea)
+# Índice vectorial local generado por el flujo RAG
+data/vectorstore_youtube/
 chroma_db/
 
 # Registros generados en ejecución (latencia, costos, trazas del agente)
