@@ -1,9 +1,9 @@
 import json
 import logging
 import time
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
 
 from src import config
 
@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 
 @contextmanager
-def medir(tiempos: dict[str, float], etapa: str) -> Iterator[None]:
+def medir(tiempos: dict[str, float], etapa: str) -> Generator[None, None, None]:
     inicio = time.perf_counter()
     try:
         yield
