@@ -1,0 +1,54 @@
+Fuentes:
+- Guía interna de preproducción y redacción de guiones (Copiloto de YouTube)
+
+# Estimación de duración y densidad del guion
+- Ritmo de locución orientativo: hablando con naturalidad se pronuncian entre 140 y 160 palabras por minuto.
+- Cálculo de extensión: un vídeo de 10 minutos equivale aproximadamente a 1.400 o 1.500 palabras de guion (menos si existen tramos sin voz como música, demostraciones o planos de recurso).
+- Control de estructura: si el guion supera ampliamente esa extensión, suele indicar que sobra un bloque temático. Esta estimación es orientativa para planificar y no constituye una medición de retención.
+
+# Los tres grandes bloques de la estructura
+
+## 1. Introducción (Primeros 30 segundos)
+Los primeros 30 segundos son el tramo más crítico del vídeo, donde el espectador decide si continúa viendo o abandona. Una introducción efectiva deja claro rápidamente de qué trata el vídeo, a quién se dirige, por qué es importante y cuál es la recompensa por verlo.
+
+### Preguntas previas para enfocar la intro
+- ¿Quién es el protagonista del vídeo?
+- ¿Qué vamos a verle conseguir o a hacerle conseguir?
+- ¿Qué hay en juego (qué ocurre si lo consigue y qué pasa si no lo consigue)?
+
+### Principios de redacción para la introducción
+- Claridad y concisión: evita plantear el tema de forma enredada y prescinde de jerga innecesaria para que se entienda de inmediato la recompensa.
+- Contexto visual y arranque directo: presenta el contexto de forma visual y atractiva, evita cabeceras largas al inicio y ve directo al grano.
+- Sin llamadas a la acción prematuras: evita pedir suscripciones en este punto, ya que aún no se ha entregado valor que lo justifique.
+
+### Tipos habituales de gancho inicial
+- Pregunta interesante: invita al espectador a pensar su propia respuesta (ej. "¿Alguna vez te has preguntado cómo...?").
+- Promesa sorprendente: plantea un resultado concreto y llamativo (ej. "Te voy a mostrar cómo resolver...").
+- Metáfora o analogía: compara una idea compleja con una situación cotidiana fácil de visualizar.
+- Reto o desafío: cuestiona una creencia habitual del espectador para despertar duda y curiosidad (ej. "Has estado haciendo esto mal...").
+- Historia personal: relata una experiencia real propia que genera intriga sobre el desenlace.
+- Estadística o dato llamativo: presenta una cifra sorprendente que cambia la percepción del tema.
+- Error común: señala una equivocación frecuente en el sector o audiencia.
+- Cita de referencia: utiliza una frase relevante de una figura reconocida por el público objetivo.
+
+## 2. Desarrollo
+El cuerpo central del vídeo avanza mediante puntos de giro y bloques lógicos que construyen un crescendo hacia la recompensa final:
+- Brechas de curiosidad y mini recompensas: abre pequeñas preguntas, dudas o expectativas y resuélvelas progresivamente aportando valor nuevo en cada tramo para sostener la atención hasta el desenlace.
+- Regla de bloques: cada bloque debe desarrollar una única idea acompañada de su ejemplo correspondiente (un bloque sin ejemplo suele ser prescindible).
+- Reenganches periódicos: cada 2 o 3 minutos, incluye una frase de transición que anticipe lo que viene a continuación para evitar abandonos a mitad del vídeo.
+
+## 3. Conclusión, llamada a la acción (CTA) y cierre
+Es el tramo donde se cumple la promesa inicial y se entrega la recompensa final (la transformación del protagonista o el aprendizaje clave del espectador).
+
+### Cómo evitar el abandono antes de la CTA
+- Evita frases de despedida anticipada (como "bueno, pues esto es todo"), ya que funcionan como señal para que el espectador cierre el vídeo antes de escuchar la llamada a la acción.
+- Mantén la sensación de continuidad para que el espectador sienta que quedarse hasta el último segundo aporta valor.
+
+### Fórmula de 3 pasos para la llamada a la acción
+1. Referencia interna: conecta con un punto relevante tratado durante el vídeo (ej. "Como vimos antes, un buen gancho ayuda a sostener la atención...").
+2. Nueva brecha de curiosidad: plantea el siguiente problema o necesidad lógica derivada del tema (ej. "...pero de nada sirve un buen gancho si nadie hace clic en tu miniatura").
+3. Nueva promesa en el CTA: invita a realizar una acción concreta (ver otro vídeo recomendado, comentar o suscribirse) para resolver esa nueva necesidad.
+
+### Planificación de la pantalla final
+- Reserva los últimos 5 a 20 segundos del guion para la pantalla final de YouTube.
+- Planifica un plano o fondo visual limpio en ese tramo para que los elementos interactivos de la pantalla final no tapen información relevante.

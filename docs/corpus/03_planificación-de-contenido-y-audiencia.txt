@@ -1,0 +1,38 @@
+Fuentes oficiales:
+- https://support.google.com/youtube/answer/13616340
+- https://support.google.com/youtube/answer/13615784
+
+# Consejos para saber qué contenido crear
+Para decidir qué contenido producir, consulta Estadísticas de YouTube para identificar qué genera mayor interacción en tu audiencia y dónde conviene invertir tu tiempo.
+
+## Organiza el contenido de tu canal
+Agrupa tus vídeos o listas de reproducción en Estadísticas por categorías para detectar patrones y tendencias basadas en datos:
+- Formato, serie, estilo o tono.
+- Audiencia objetivo.
+- Perdurabilidad del tema (evergreen frente a puntual).
+- Coste o presupuesto de producción.
+
+## Analiza patrones y rendimiento por grupos
+Revisa las métricas de tus grupos en periodos amplios (por ejemplo, 90 días) evaluando:
+- Variaciones de métricas a lo largo del tiempo (qué subió o bajó, cuándo y por qué).
+- Rendimiento promedio por episodio o vídeo dentro de cada grupo, verificando si un vídeo viral puntual está sesgando la media.
+- Factores que impulsan tanto los formatos de alto rendimiento como los de bajo rendimiento: temas, miniatura y título, duración total, duración media de las visualizaciones y porcentaje medio visto.
+
+## Datos de audiencia y equilibrio editorial
+Analiza tanto a nivel de canal como de grupos de contenido:
+- Datos demográficos (edad, sexo y ubicación geográfica).
+- Proporción entre suscriptores y no suscriptores (si predominan los no suscritos, incluir llamadas a la acción claras para suscribirse puede impulsar el crecimiento).
+- Tarjeta de intereses de la audiencia.
+
+Recomendaciones para planificar a largo plazo:
+- Equilibra lo que te gusta hacer con el análisis de datos para priorizar ideas con mayor probabilidad de conectar con tu público.
+- Valora la afinidad de las tendencias con tu audiencia base antes de seguirlas (una tendencia de un nicho ajeno puede no encajar con tus seguidores).
+- Apuesta por la continuidad: crea contenido único, sostenible y formatos repetibles que retengan a la audiencia a largo plazo, en lugar de depender únicamente de tendencias pasajeras.
+
+# Segmentación de audiencia (Pestaña Audiencia)
+En la pestaña Audiencia de Estadísticas de YouTube puedes analizar el comportamiento y la recurrencia de tus espectadores:
+
+## Estrategias según el objetivo de audiencia
+- Para atraer a usuarios nuevos: experimenta con temas más amplios dentro de tu ámbito, colabora con otros creadores, aprovecha eventos de temporada o tendencias afines y cuida el packaging (títulos y miniaturas) pensado para quienes aún no te conocen.
+- Para fidelizar y convertir espectadores en habituales: mantén coherencia en tema, formato y presentación; crea series sobre temas que ya funcionaron; publica con regularidad y fomenta la comunidad mediante comentarios, publicaciones, estrenos o chats en directo.
+- Impacto en recomendaciones: cuando los usuarios ocasionales y habituales vuelven regularmente a ver tus vídeos, es más probable que el sistema de recomendaciones de YouTube les muestre más contenido tuyo en el futuro.

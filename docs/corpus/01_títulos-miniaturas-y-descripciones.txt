@@ -1,0 +1,40 @@
+Fuentes oficiales:
+- https://support.google.com/youtube/answer/12340300?hl=es
+- https://support.google.com/youtube/answer/12948449
+
+# Consejos sobre miniaturas y títulos
+La miniatura y el título son lo primero que ven los usuarios para entender de qué trata un vídeo y decidir si lo reproducen. El 90 % de los vídeos con mejor rendimiento utilizan miniaturas personalizadas.
+
+## Diseño de miniaturas
+- Adapta el enfoque a la audiencia: para suscriptores puedes destacar elementos familiares del canal; para nuevos espectadores conviene centrarse en emociones o posturas claras y reconocibles.
+- Cuida la composición y legibilidad: aplica la regla de los tercios, usa colores dinámicos sin sobrecargar el diseño y utiliza tipografías fáciles de leer si añades texto.
+- Piensa en todos los dispositivos: asegúrate de que la miniatura se vea nítida y lo más grande posible en distintas pantallas.
+- Mantente al día y renueva: observa qué estilos funcionan en tu comunidad, toma fotos durante la grabación para tener varias opciones y actualiza miniaturas de vídeos antiguos para atraer a nuevos espectadores.
+- Cumple las políticas: verifica que la miniatura muestre lo mejor del vídeo y respete la política sobre miniaturas de YouTube.
+
+## Redacción de títulos
+- Prioriza la precisión: el título debe reflejar fielmente el contenido real del vídeo; de lo contrario, los usuarios abandonarán rápido y se afectará su descubribilidad.
+- Sé breve y directo: coloca las palabras más importantes al principio para evitar recortes en pantalla, dejando el número de episodio y el branding para el final.
+- Usa mayúsculas y emojis con moderación: empléalos solo de forma puntual para resaltar emociones o elementos clave.
+- Elige el tipo de título según dónde se descubrirá el vídeo:
+  - Títulos fáciles de buscar: indican claramente qué esperar para captar tráfico desde la Búsqueda de YouTube.
+  - Títulos intrigantes: despiertan curiosidad para atraer a usuarios que navegan sin buscar un tema específico (Inicio o Sugeridos).
+
+## Evaluación con datos en Estadísticas de YouTube
+- Inspiración previa: consulta la pestaña Investigación para ver qué busca tu audiencia y la pestaña Audiencia para analizar títulos y miniaturas de otros vídeos que consumen tus espectadores.
+- Medición tras publicar (primeras 24 horas):
+  - Público general: revisa el porcentaje de clics (CTR) en Inicio y Vídeos sugeridos en vídeos con impresiones (IMP) por encima de la media.
+  - Suscriptores: revisa el CTR en el feed Suscripciones para medir la respuesta de tus seguidores más fieles.
+
+# Consejos para las descripciones de los vídeos
+Las descripciones ayudan tanto al algoritmo de YouTube como a los usuarios a comprender el tema del vídeo y encontrarlo en las búsquedas (límite máximo de 5000 caracteres).
+
+## Estructura y palabras clave
+- Parte visible vs. oculta: da prioridad a las primeras líneas, ya que son las únicas visibles antes de hacer clic en "Mostrar más" (ordenador) o "Más" (móvil). La segunda parte puede incluir información general del canal.
+- Descripción única por vídeo: redacta una descripción específica que diferencie cada vídeo de otros similares; puedes usar una descripción predeterminada para la información fija de tu canal.
+- Integración de palabras clave: identifica una o dos palabras principales que describan el vídeo y colócalas de forma destacada tanto en el título como en la descripción. Usa la pestaña Investigación de Estadísticas y el Planificador de palabras clave de Google Ads (además del informe sobre cómo encuentran tus vídeos los usuarios) para incorporar términos de búsqueda y sinónimos relevantes.
+
+## Formato y elementos interactivos
+- Formato de texto: puedes aplicar negrita, cursiva o tachado, y crear listas con viñetas iniciando cada línea con un asterisco (*), un más (+) o un menos (-) seguido de un espacio.
+- Elementos que impulsan la interacción: añade capítulos de vídeo para facilitar la navegación en vídeos largos, enlaces a listas de reproducción relacionadas, créditos o menciones a colaboradores y enlaces importantes en el perfil de tu canal.
+- Verificación final: comprueba cómo se visualiza la descripción en los resultados de búsqueda, en la página de visualización y en dispositivos móviles para asegurar que la información clave quede visible.

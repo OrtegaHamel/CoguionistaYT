@@ -1,0 +1,34 @@
+Fuentes oficiales:
+- https://support.google.com/youtube/answer/16090438?hl=es
+- https://support.google.com/youtube/thread/455596634?hl=es
+- https://support.google.com/youtube/answer/141805
+
+# Cómo funciona la Búsqueda de YouTube
+El sistema de clasificación de búsquedas de YouTube prioriza tres elementos clave (cuyo peso varía según la consulta):
+- Relevancia: coincidencia del título, etiquetas, descripción y contenido del vídeo con la búsqueda del usuario.
+- Interacción: señales generales de los usuarios, como el tiempo de visualización de un vídeo frente a una consulta concreta.
+- Calidad: señales que indican si un canal ofrece información precisa, fiable y veraz sobre un tema determinado.
+
+## Superficies principales de descubrimiento
+- Feed Inicio: muestra recomendaciones personalizadas de canales suscritos, vídeos vistos por usuarios con gustos afines y contenido nuevo, basándose en rendimiento/satisfacción e historial del espectador.
+- Vídeos sugeridos ("Siguiente" / "A continuación"): recomienda vídeos con alta probabilidad de ser vistos a continuación, generalmente relacionados con el vídeo actual o personalizados según el historial.
+- Resultados de búsqueda: ordenados por coincidencia de título, descripción y contenido con la consulta y por la interacción generada (no son simplemente una lista de los vídeos más vistos).
+
+# Optimización de metadatos y presentación
+- Títulos y miniaturas: deben captar la atención y representar fielmente el contenido. Cambiar el título o la miniatura puede mejorar las visualizaciones porque modifica cómo interactúan los usuarios al verlo recomendado (si un vídeo ya funciona bien, conviene no cambiarlo). Evita títulos o miniaturas engañosos (clickbait), estridentes (abuso de mayúsculas o exclamaciones), perturbadores, desagradables, violentos o inapropiados, ya que alejan a la audiencia y pueden infringir las Normas de la Comunidad.
+- Etiquetas: no tienen peso relevante en el descubrimiento; sirven principalmente para cubrir errores ortográficos frecuentes (por ejemplo, variaciones mal escritas del nombre o tema).
+- Canales nuevos: al no tener historial ni audiencia asignada, el sistema necesita tiempo para evaluar relevancia. Conviene no depender de "Sugeridos" al inicio y priorizar SEO para Búsqueda (títulos descriptivos y descripciones detalladas con términos buscados), además de difundir en comunidades del nicho.
+
+# Preguntas frecuentes sobre rendimiento y caídas de tráfico
+- Caídas repentinas de vistas: suelen deberse a cambios en el interés global del tema, aumento de competencia en el mismo asunto o factores estacionales (vacaciones, exámenes, festividades).
+- Descensos en tráfico de Inicio o Sugeridos: ocurren cuando la audiencia ve más otros canales, pasa menos tiempo en YouTube, llegó por un vídeo viral puntual sin fidelizarse, baja la frecuencia de subida o cae la popularidad del tema.
+- Canales nuevos con 0 impresiones o vídeos con bajo rendimiento: es normal mientras el sistema identifica a qué público le interesa el contenido. Un vídeo con bajo rendimiento no perjudica al canal por sí solo; lo determinante es cómo responde la audiencia cuando se recomiendan los siguientes vídeos.
+- ¿Borrar y volver a subir un vídeo que rindió mal?: no es recomendable; es preferible ajustar el título o la miniatura del vídeo original.
+- ¿Subir vídeos como ocultos antes de publicarlos afecta?: no; el sistema evalúa la respuesta de los usuarios una vez que pasa a público.
+- ¿Publicar Shorts afecta a los vídeos largos (o viceversa)?: un formato no perjudica al otro, aunque sus dinámicas de consumo y métricas son distintas. Si ambos caen, conviene revisar la conexión con los intereses actuales de la audiencia.
+- Descansos y frecuencia de publicación: tomarse un descanso no reduce las visualizaciones a largo plazo (aunque la audiencia puede tardar unos días en retomar su rutina). Tampoco existe correlación entre publicar a diario/semanalmente y el aumento de vistas; prima la calidad sobre la cantidad.
+- Mejor hora para publicar: no afecta el rendimiento a largo plazo en vídeos bajo demanda, aunque sí importa en estrenos y directos (revisar el informe "Horas de actividad de tus usuarios en YouTube" en Estadísticas).
+- Porcentaje medio visto vs. duración media de visualización: ambos importan. En vídeos cortos pesa más el tiempo relativo (porcentaje visto) y en vídeos largos el tiempo absoluto; usa la retención para ajustar la duración óptima.
+- Visualizaciones menores que suscriptores: el número de suscriptores refleja suscripciones acumuladas, no espectadores activos; los usuarios siguen muchos canales y no ven todos los vídeos nuevos.
+- Repunte de vídeos antiguos: ocurre porque muchos espectadores no consumen en orden cronológico; un vídeo antiguo puede reactivarse si el tema gana popularidad, si nuevos usuarios hacen maratón en el canal o si un episodio nuevo de una serie lleva tráfico a entregas previas.
+- Monetización, ubicación y contenido para niños: el estado de monetización ("Anuncios limitados" o "Sin anuncios") y la configuración de país del canal no influyen en las recomendaciones. Los vídeos marcados como "creados para niños" tienden a recomendarse junto a otros vídeos infantiles, por lo que clasificar correctamente el contenido es clave.

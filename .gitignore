@@ -1,0 +1,33 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Variables de entorno (secretos, nunca se sube)
+.env
+
+# Cachés y compilados de Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Vector store local: se regenera con `python -m src.rag_indexer`
+# (si tu profesor te pide entregar la base ya indexada, quita esta línea)
+chroma_db/
+
+# Registros generados en ejecución (latencia, costos, trazas del agente)
+logs/
+*.jsonl
+!docs/**/*.jsonl
+
+# Archivos del sistema operativo y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+credenciales.json

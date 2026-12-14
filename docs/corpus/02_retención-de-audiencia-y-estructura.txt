@@ -1,0 +1,50 @@
+Fuentes oficiales:
+- https://support.google.com/youtube/answer/12942217?hl=es&co=YOUTUBE._YTVideoType%3Dvideo
+- https://support.google.com/youtube/answer/9314415
+
+# Estadísticas de rendimiento de vídeos (Pestaña Contenido)
+
+En YouTube Studio, dentro de Estadísticas > Contenido (chip "Vídeo"), la tarjeta de métricas clave muestra la evolución del rendimiento en torno a las fechas de publicación y a lo largo del tiempo:
+
+- **Visualizaciones:** Número de veces que se ha visto el contenido, comparado con el rendimiento habitual del canal. Ayuda a identificar vídeos destacados, anticipar cambios estacionales y decidir cuándo publicar.
+- **Impresiones:** Número de veces que se mostraron las miniaturas dentro de YouTube (excluye sitios web y aplicaciones externas). Mide la cobertura de los vídeos.
+- **Porcentaje de clics de las impresiones (CTR):** Frecuencia con la que los usuarios reproducen un vídeo tras ver la miniatura. Indica qué tan atractivos resultan la miniatura, el título y el contenido.
+- **Duración media de las visualizaciones:** Promedio de minutos vistos por cada visualización interesada según el contenido, periodo o región filtrados. A largo plazo refleja cambios en los intereses de la audiencia.
+- **Tiempo de visualización (horas):** Tiempo total acumulado que los usuarios han visto el vídeo.
+- **Espectadores de cada formato:** Desglose y superposición de los usuarios recurrentes entre vídeos largos, Shorts y emisiones en directo, útil para evaluar si la audiencia consume distintos formatos del canal.
+
+# Retención de la audiencia y momentos clave
+
+El informe "Momentos clave de retención de la audiencia" (disponible en Estadísticas a nivel de vídeo dentro de Vista general o Interacción) muestra cuánto tiempo mantiene el interés cada parte del vídeo.
+
+- **Disponibilidad y requisitos:** Los datos de retención tardan entre 1 y 2 días en procesarse. Para detectar momentos clave, el vídeo debe durar al menos 60 segundos y acumular un mínimo de 100 visualizaciones.
+- **Retención habitual:** La sección gris del gráfico compara el rendimiento del vídeo actual con el promedio de tus últimos 10 vídeos de duración similar.
+- **Lectura general de la curva:** Una línea plana indica que los usuarios ven ese tramo de principio a fin; un descenso gradual es normal a medida que avanza el vídeo y disminuye el interés.
+
+## Tipos de momentos clave y recomendaciones
+
+1. **Introducciones (primeros 30 segundos):**
+   - Mide el porcentaje de la audiencia que sigue viendo tras los primeros 30 segundos. Cuando al menos el 50 % continúa, el vídeo entra en la lista "Por encima de las introducciones habituales".
+   - Un porcentaje alto indica que el inicio mantuvo el interés y cumplió lo prometido por la miniatura y el título.
+   - **Acción recomendada:** Ajusta la miniatura y el título para que reflejen fielmente el contenido, y edita o prueba distintos estilos en los primeros 30 segundos para sostener la atención.
+
+2. **Momentos destacados:**
+   - Tramos del vídeo en los que casi ningún usuario dejó de verlo.
+   - **Acción recomendada:** Si aparecen muy al final del vídeo, adelanta ese contenido atractivo hacia el inicio, ya que el número de espectadores suele caer conforme avanza la reproducción. También puedes crear nuevos vídeos profundizando en esos temas.
+
+3. **Picos:**
+   - Segmentos que los usuarios volvieron a ver o compartieron. Pueden deberse a un interés especial en ese tramo o a que la explicación no fue clara y tuvieron que repetirla.
+   - **Acción recomendada:** Revisa cada pico para identificar si aporta valor diferencial o si requiere mayor claridad narrativa.
+
+4. **Caídas:**
+   - Tramos que los usuarios se saltaron o donde abandonaron el vídeo por completo.
+   - **Acción recomendada:** Analiza los puntos exactos de caída para detectar pérdidas de ritmo o falta de interés.
+
+# Fuentes de tráfico (Cómo encuentran tus vídeos los usuarios)
+
+- **Total:** Muestra las fuentes más populares tanto dentro como fuera de YouTube.
+- **Fuentes externas:** Reproducciones desde sitios web donde el vídeo está insertado o búsquedas externas en Internet.
+- **Búsqueda de YouTube:** Términos y palabras clave más usados para encontrar el contenido; sirven como insumo para planificar nuevos temas.
+- **Vídeos sugeridos:** Tráfico proveniente de recomendaciones junto a otros vídeos (o al finalizarlos) y de enlaces en descripciones.
+- **Listas de reproducción:** Tráfico generado desde listas propias o de otros creadores (detallado en la pestaña Cobertura).
+- **Vídeos principales:** Lista de los vídeos del canal ordenados por número de visualizaciones.
