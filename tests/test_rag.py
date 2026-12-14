@@ -7,7 +7,12 @@ from langchain_core.documents import Document
 from api.main import app, obtener_rag
 from src.prevencion_prompt_inyection import IntentoDeInyeccionError
 from src.rag_cadena import ServicioRAG
-from src.rag_indexer import cargar_documentos, dividir_documentos
+from src.rag_indexer import (
+    buscar_similares,
+    cargar_documentos,
+    dividir_documentos,
+    mostrar_resultados_busqueda,
+)
 
 
 class VectorStoreFalso:
@@ -42,6 +47,33 @@ def test_corpus_se_divide_y_conserva_la_fuente():
         documento.metadata["fuente"] for documento in documentos
     }
     assert all(chunk.page_content.strip() for chunk in chunks)
+
+
+def test_busqueda_imprime_chunks_recuperados_y_respeta_k(capsys):
+    documento = Document(
+        page_content="Un título claro comunica el tema del video.",
+        metadata={"fuente": "titulos.txt"},
+    )
+    vector_store = VectorStoreFalso([documento])
+
+    resultados = buscar_similares(vector_store, "títulos claros", k=2)
+    mostrar_resultados_busqueda(resultados)
+    salida = capsys.readouterr().out
+
+    assert resultados == [documento]
+    assert vector_store.k_consultado == 2
+    assert "FRAGMENTOS RECUPERADOS (1)" in salida
+    assert "Fuente: titulos.txt" in salida
+    assert documento.page_content in salida
+
+
+@pytest.mark.parametrize(
+    ("pregunta", "k"),
+    [("", 1), ("  ", 1), ("búsqueda", 0), ("búsqueda", 9)],
+)
+def test_busqueda_rechaza_pregunta_vacia_o_k_fuera_de_rango(pregunta, k):
+    with pytest.raises(ValueError):
+        buscar_similares(VectorStoreFalso([]), pregunta, k=k)
 
 
 def test_consulta_retorna_citas_metricas_y_no_registra_texto_crudo():

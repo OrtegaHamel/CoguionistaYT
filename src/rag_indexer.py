@@ -95,6 +95,34 @@ def cargar_vectorstore(
     return vector_store
 
 
+def buscar_similares(
+    vector_store: Chroma,
+    pregunta: str,
+    k: int = config.K_POR_DEFECTO,
+) -> list[Document]:
+    if not pregunta.strip():
+        raise ValueError("La pregunta de búsqueda no puede estar vacía.")
+    if not 1 <= k <= config.K_MAXIMO:
+        raise ValueError(f"k debe estar entre 1 y {config.K_MAXIMO}.")
+
+    retriever = vector_store.as_retriever(
+        search_type=config.TIPO_BUSQUEDA,
+        search_kwargs={"k": k},
+    )
+    return retriever.invoke(pregunta)
+
+
+def mostrar_resultados_busqueda(resultados: list[Document]) -> None:
+    if not resultados:
+        print("No se encontraron fragmentos para esa búsqueda.")
+        return
+
+    print(f"-- FRAGMENTOS RECUPERADOS ({len(resultados)}) --")
+    for numero, documento in enumerate(resultados, start=1):
+        fuente = (documento.metadata or {}).get("fuente", "desconocida")
+        print(f"\n[{numero}] Fuente: {fuente}\n{documento.page_content}")
+
+
 def inspeccionar_chunks(vector_store: Chroma) -> None:
     datos = vector_store.get()
     print(f"-- FRAGMENTOS INDEXADOS ({len(datos['ids'])}) --")
@@ -105,12 +133,24 @@ def inspeccionar_chunks(vector_store: Chroma) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Indexa el corpus de YouTube en Chroma.")
-    parser.add_argument("--inspeccionar", action="store_true")
+    parser = argparse.ArgumentParser(
+        description="Indexa e inspecciona el corpus de YouTube en Chroma."
+    )
+    acciones = parser.add_mutually_exclusive_group()
+    acciones.add_argument("--inspeccionar", action="store_true")
+    acciones.add_argument(
+        "--buscar",
+        metavar="PREGUNTA",
+        help="Busca en el índice y muestra los fragmentos recuperados.",
+    )
+    parser.add_argument("--k", type=int, default=config.K_POR_DEFECTO)
     args = parser.parse_args()
 
     if args.inspeccionar:
         inspeccionar_chunks(cargar_vectorstore())
+    elif args.buscar is not None:
+        resultados = buscar_similares(cargar_vectorstore(), args.buscar, args.k)
+        mostrar_resultados_busqueda(resultados)
     else:
         vector_store = indexar_corpus(cargar_documentos())
         print(f"Índice listo: {len(vector_store.get()['ids'])} fragmentos.")
