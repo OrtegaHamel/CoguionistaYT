@@ -25,7 +25,8 @@ El proyecto implementa **dos de los tres patrones** del requisito:
 
 ```mermaid
 flowchart LR
-    U[Cliente] --> API[FastAPI<br/>api/main.py]
+    U[Cliente] --> FE[Interfaz React<br/>frontend/src]
+    FE --> API[FastAPI<br/>api/main.py]
     API --> S[ServicioRAG<br/>src/rag_cadena.py]
     S --> SEC[Validación de pregunta<br/>prevención de inyección]
     SEC --> RET[Retriever de Chroma]
@@ -113,6 +114,10 @@ python -m src.rag_indexer --buscar "¿Qué hace un buen título para YouTube?" -
 
 El comando calcula el embedding de la pregunta con Gemini y consulta Chroma; por
 eso puede consumir cuota de embeddings, aunque no invoca el modelo de chat.
+
+La interfaz React envía preguntas a `POST /consulta`. El backend acepta los
+orígenes locales `http://localhost:5173` y `http://127.0.0.1:5173` mediante CORS;
+la lista se configura con `CORS_ORIGINS`.
 
 ## Observabilidad
 

@@ -2,6 +2,7 @@ import logging
 from typing import Annotated
 
 from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from api.errores import registrar
 from api.esquemas import Consulta, Respuesta
@@ -14,6 +15,12 @@ app = FastAPI(
     title="Coguionista de YouTube",
     version="1.0.0",
     description="Asistente RAG para planificar guiones, títulos, SEO y retención.",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=config.ORIGENES_FRONTEND,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 registrar(app)
 

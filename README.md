@@ -75,6 +75,26 @@ respuesta; evita incluir datos sensibles y revisa el archivo antes de compartirl
 Los registros reales se mantienen fuera de Git; `logs/registro_rag.ejemplo.jsonl`
 es solo una muestra sintética.
 
+## Interfaz web React
+
+Primero inicia la API en una terminal, después ejecuta el frontend en otra:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload
+```
+
+```powershell
+Set-Location frontend
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173`. La interfaz envía la pregunta a `POST /consulta`,
+muestra la respuesta dentro del panel principal y presenta las fuentes y métricas
+recibidas de la API. El backend permite los orígenes locales de Vite; se pueden
+cambiar con `CORS_ORIGINS` en `.env`. Si la URL de la API es distinta, copia
+`frontend/.env.example` a `frontend/.env.local` y define `VITE_API_URL`.
+
 ## Arquitectura y decisiones
 
 Consulta [docs/arquitectura.md](docs/arquitectura.md) para ver los diagramas de

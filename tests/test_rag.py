@@ -267,3 +267,17 @@ def test_api_responde_contrato_y_formato_de_error():
     assert invalida.json()["codigo"] == "entrada_invalida"
     assert bloqueada.status_code == 400
     assert bloqueada.json()["codigo"] == "consulta_bloqueada"
+
+
+def test_api_permite_origenes_del_frontend_en_cors():
+    with TestClient(app) as cliente:
+        respuesta = cliente.options(
+            "/consulta",
+            headers={
+                "Origin": "http://localhost:5173",
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+
+    assert respuesta.status_code == 200
+    assert respuesta.headers["access-control-allow-origin"] == "http://localhost:5173"
