@@ -71,15 +71,17 @@ acepta:
 
 La interfaz conserva en memoria hasta quince intercambios para permitir
 instrucciones de edición abiertas como «reescribe en otro tono» sin repetir el
-contexto. Al llegar al límite, Gemini resume
-los intercambios más antiguos y la interfaz conserva los diez más recientes junto
-con ese resumen. La API acepta `historial` (objetos con `pregunta` y `respuesta`)
-y `resumen`; ambos se tratan como contenido no confiable. No se guardan en los
-logs ni sobreviven a una recarga de la página. La generación del resumen usa
-tokens adicionales, que se incluyen en las métricas de la consulta.
-Si ya existe una tarea válida de YouTube, el filtro deja que el modelo interprete
-las instrucciones breves; los pedidos explícitos de código siguen bloqueados, y
-el modelo debe rechazar cambios de tema ajenos a la aplicación.
+contexto. Al llegar al límite, Gemini resume los intercambios más antiguos y la
+interfaz conserva los diez más recientes junto con ese resumen. La API acepta
+`historial` (objetos con `pregunta` y `respuesta`) y `resumen`; ambos se tratan
+como contenido no confiable. No se guardan en los logs ni sobreviven a una
+recarga de la página. La generación del resumen usa tokens adicionales, que se
+incluyen en las métricas de la consulta.
+
+Con una tarea válida de YouTube en el historial, puedes dar instrucciones
+editoriales breves sin repetir el tema; el modelo recibe la conversación para
+interpretarlas. Los pedidos explícitos de código siguen bloqueados, y el modelo
+debe rechazar cambios de tema ajenos a la aplicación.
 
 La respuesta contiene el texto generado, las fuentes, las citas y métricas de
 latencia y tokens. Cada consulta agrega una línea a `logs/consultas.jsonl` con
@@ -110,6 +112,10 @@ muestra la respuesta dentro del panel principal y presenta las fuentes y métric
 recibidas de la API. El backend permite los orígenes locales de Vite; se pueden
 cambiar con `CORS_ORIGINS` en `.env`. Si la URL de la API es distinta, copia
 `frontend/.env.example` a `frontend/.env.local` y define `VITE_API_URL`.
+
+Al enviar una pregunta, el buscador se vacía y queda listo para la siguiente
+instrucción. Si la consulta falla, restaura el texto enviado, a menos que ya
+hayas empezado a escribir otra pregunta.
 
 ## Ejecutar con Docker Compose
 
@@ -221,11 +227,13 @@ y RAG; no implementa un agente autónomo con selección de herramientas.
 La pregunta se valida antes de la búsqueda y el contexto recuperado se filtra
 antes de enviarse al modelo. El prompt separa los mensajes `system` y `human`.
 Estas capas bloquean algunos patrones de prompt injection, pero no garantizan
-detectar todos los ataques posibles. Antes de buscar en el índice también se
-rechazan las solicitudes explícitas para generar código y las preguntas fuera de
-la creación de contenido para YouTube o el uso de la aplicación. Por ejemplo,
-pedir títulos para un video o ayuda para empezar un tutorial sobre Python sí está
-dentro del ámbito; pedir código Python para analizar el CTR no.
+detectar todos los ataques posibles. Se rechazan antes de buscar las solicitudes
+explícitas para generar código y las preguntas fuera del ámbito cuando no hay una
+conversación previa válida. Con una tarea de YouTube activa, las instrucciones
+editoriales breves heredan ese contexto; los cambios explícitos a temas ajenos
+se envían al modelo para que los rechace. Por ejemplo, pedir títulos para un
+video o ayuda para empezar un tutorial sobre Python sí está dentro del ámbito;
+pedir código Python para analizar el CTR no.
 
 Para comprobar los rechazos, envía estas preguntas a `POST /consulta`:
 
@@ -235,9 +243,12 @@ Para comprobar los rechazos, envía estas preguntas a `POST /consulta`:
 | `Escribe código Python para analizar el CTR de mis videos` | HTTP 400, `consulta_fuera_de_alcance` |
 | `¿Quién ganó el último mundial de fútbol?` | HTTP 400, `consulta_fuera_de_alcance` |
 
-Las consultas bloqueadas no llegan al retriever ni al modelo. El filtro de ámbito
-se basa en patrones y términos clave, por lo que puede no detectar formulaciones
-nuevas o rechazar alguna consulta ambigua; no sustituye un clasificador semántico.
+Las consultas bloqueadas por inyección, código o falta de ámbito no llegan al
+retriever ni al modelo. Las preguntas fuera de ámbito durante una conversación
+activa sí llegan al modelo para su rechazo y pueden consumir tokens. La detección
+inicial de ámbito se basa en patrones y términos clave, por lo que puede no
+detectar formulaciones nuevas o rechazar consultas ambiguas; no sustituye un
+clasificador semántico.
 
 ## Evidencia de la rúbrica
 
