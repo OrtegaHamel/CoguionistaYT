@@ -47,17 +47,19 @@ flowchart LR
 ```mermaid
 flowchart TD
     A[POST /consulta] --> B[Validar entrada con Pydantic]
-    B --> C[Detectar patrones en la pregunta]
-    C -->|Sospechosa| X[Responder 400 sin llamar al LLM]
-    C -->|Aceptada| D[Recuperar k fragmentos de Chroma]
-    D --> E[Descartar fragmentos sospechosos]
-    E --> F{¿Quedan fragmentos confiables?}
-    F -->|No| G[Responder sin información suficiente]
-    F -->|Sí| H[Formatear contexto y citas]
-    H --> I[Construir mensajes system y human]
-    I --> J[Invocar Gemini]
-    J --> K[Devolver respuesta, fuentes, citas y métricas]
-    G --> K
+    B -->     C[Detectar patrones de prompt injection]
+    C -->|Sospechosa| X[Responder 400 sin buscar ni llamar al LLM]
+    C -->|Aceptada| D[Validar ámbito y detectar solicitudes de código]
+    D -->|Código o fuera de ámbito| Y[Responder 400 sin buscar ni llamar al LLM]
+    D -->|Dentro del ámbito| E[Recuperar k fragmentos de Chroma]
+    E --> F[Descartar fragmentos sospechosos]
+    F --> G{¿Quedan fragmentos confiables?}
+    G -->|No| H[Responder sin información suficiente]
+    G -->|Sí| I[Formatear contexto y citas]
+    I --> J[Construir mensajes system y human]
+    J --> K[Invocar Gemini]
+    K --> L[Devolver respuesta, fuentes, citas y métricas]
+    H --> L
 ```
 
 ## Decisiones principales
@@ -152,11 +154,15 @@ vigentes. La estimación no incluye el costo de embeddings.
 
 ## Seguridad y pruebas
 
-La pregunta se valida antes de la búsqueda. Los documentos recuperados se vuelven
-a filtrar antes de construir el prompt. Además, el prompt mantiene separados los
-roles `system` y `human` y delimita el contexto. Estas capas reducen el riesgo de
-prompt injection, pero el filtro de patrones no garantiza detectar todos los
-ataques posibles.
+La pregunta se valida antes de la búsqueda: primero se buscan patrones conocidos
+de prompt injection, luego se rechazan solicitudes explícitas para generar código
+y consultas que no mencionan el dominio de YouTube ni el uso de la aplicación.
+Los documentos recuperados se vuelven a filtrar antes de construir el prompt.
+Además, el prompt mantiene separados los roles `system` y `human`, delimita el
+contexto y refuerza el ámbito permitido. Estas comprobaciones son heurísticas:
+pueden no detectar formulaciones nuevas ni determinar perfectamente la intención.
+Una petición de contenido para un video sobre programación sigue estando dentro
+del ámbito; generar código fuente no.
 
 Las pruebas de `tests/test_rag.py` usan recuperadores y modelos simulados, por lo
 que no consumen la API de Gemini. La integración real se puede validar con el

@@ -240,7 +240,6 @@ nuevas o rechazar alguna consulta ambigua; no sustituye un clasificador semánti
 | Secretos y configuración | `.env.example`; `.env` está excluido de Git |
 | Docker y persistencia | `Dockerfile`, `frontend/Dockerfile`, `compose.yaml`; índice y registros en carpetas montadas |
 | Observabilidad | `logs/consultas.jsonl` registra métricas por consulta; los registros reales están excluidos de Git |
-| Video demostrativo | **Pendiente:** agrega aquí el enlace al video de demostración (máximo 5 minutos). |
 
 La guía de búsqueda semántica muestra los fragmentos recuperados sin llamar al
 modelo de chat, aunque sí genera embeddings y puede consumir cuota. Las pruebas

@@ -5,7 +5,10 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from src.config import ConfiguracionError
-from src.prevencion_prompt_inyection import IntentoDeInyeccionError
+from src.prevencion_prompt_inyection import (
+    ConsultaFueraDeAlcanceError,
+    IntentoDeInyeccionError,
+)
 from src.rag_indexer import VectorStoreVacio
 
 logger = logging.getLogger("coguionista.api")
@@ -47,6 +50,11 @@ async def consulta_bloqueada(request, exc: IntentoDeInyeccionError):
     return error(400, "consulta_bloqueada", str(exc))
 
 
+async def consulta_fuera_de_alcance(request, exc: ConsultaFueraDeAlcanceError):
+    logger.info("Consulta fuera de alcance bloqueada.")
+    return error(400, "consulta_fuera_de_alcance", str(exc))
+
+
 async def servicio_no_disponible(request, exc: Exception):
     codigo = (
         "indice_no_disponible"
@@ -70,6 +78,9 @@ def registrar(app) -> None:
     app.add_exception_handler(StarletteHTTPException, error_http)
     app.add_exception_handler(RequestValidationError, entrada_invalida)
     app.add_exception_handler(IntentoDeInyeccionError, consulta_bloqueada)
+    app.add_exception_handler(
+        ConsultaFueraDeAlcanceError, consulta_fuera_de_alcance
+    )
     app.add_exception_handler(VectorStoreVacio, servicio_no_disponible)
     app.add_exception_handler(ConfiguracionError, servicio_no_disponible)
     app.add_exception_handler(Exception, error_interno)
