@@ -223,7 +223,7 @@ function App() {
             <BrandMark />
             <span className="brand-copy">
               <strong>coguionista</strong>
-              <small>CREATOR STUDIO</small>
+              <small>Estudio de Ideas</small>
             </span>
           </a>
         </div>
@@ -321,16 +321,16 @@ function App() {
                     <span className="orbit-tag orbit-tag-two">GUION</span>
                     <span className="orbit-tag orbit-tag-three">SEO</span>
                   </div>
-                  <p className="empty-eyebrow">TU PRÓXIMO VIDEO EMPIEZA AQUÍ</p>
-                  <h1>Una buena pregunta<br />abre nuevas ideas.</h1>
+                  <p className="empty-eyebrow">IDEAS PARA MEJORAR TU GUION</p>
+                  <h1>Comienza con una pregunta<br />y mejora tu guion.</h1>
                   <p className="empty-caption">
-                    Escribe arriba y construyamos el siguiente paso de tu contenido.
+                    Escribe tu pregunta en el buscador para comenzar.
                   </p>
                 </div>
               )}
 
               <div className="player-bottomline">
-                <span>ESTRATEGIA · GUIÓN · DESCUBRIMIENTO</span>
+                <span>IDEA · GUIÓN · SEO</span>
                 <span>01 / 01</span>
               </div>
             </div>
@@ -344,7 +344,7 @@ function App() {
 
             <div className="video-heading">
               <div>
-                <p className="section-eyebrow">{result ? 'TU CONSULTA' : 'CREATOR STUDIO'}</p>
+                <p className="section-eyebrow">{result ? 'TU CONSULTA' : 'ESTUDIO DE IDEAS'}</p>
                 <h2>
                   {result
                     ? submittedQuestion
@@ -368,7 +368,7 @@ function App() {
               <BrandMark />
               <div className="creator-info">
                 <strong>Coguionista</strong>
-                <span>Tu copiloto editorial · Respuestas con fuentes</span>
+                <span>Tu copiloto de escritura · Respuestas con fuentes</span>
               </div>
               <span className="grounded-badge">
                 <span className="grounded-dot" />
