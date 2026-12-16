@@ -23,6 +23,12 @@ type QueryResponse = {
   fuentes: string[]
   citas: Citation[]
   metricas: QueryMetrics
+  resumen_conversacion?: string | null
+}
+
+type ConversationTurn = {
+  pregunta: string
+  respuesta: string
 }
 
 type ApiError = {
@@ -116,6 +122,8 @@ function App() {
   const [question, setQuestion] = useState('')
   const [submittedQuestion, setSubmittedQuestion] = useState('')
   const [result, setResult] = useState<QueryResponse | null>(null)
+  const [conversationSummary, setConversationSummary] = useState('')
+  const [history, setHistory] = useState<ConversationTurn[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [copyState, setCopyState] = useState<'idle' | 'copied'>('idle')
@@ -152,12 +160,19 @@ function App() {
     setLoading(true)
     setResult(null)
     setSubmittedQuestion(cleanQuestion)
+    setQuestion('')
+    inputRef.current?.focus()
 
     try {
       const response = await fetch(`${API_URL}/consulta`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pregunta: cleanQuestion, k: 4 }),
+        body: JSON.stringify({
+          pregunta: cleanQuestion,
+          k: 4,
+          resumen: conversationSummary,
+          historial: history,
+        }),
       })
       const payload = (await response.json()) as QueryResponse | ApiError
 
@@ -169,9 +184,24 @@ function App() {
         throw new Error(fieldErrors || apiError.mensaje || 'No se pudo completar la consulta.')
       }
 
-      setResult(payload as QueryResponse)
+      const queryResult = payload as QueryResponse
+      setResult(queryResult)
+      const nextHistory = [
+        ...history,
+        {
+          pregunta: cleanQuestion,
+          respuesta: queryResult.respuesta.slice(0, 4000),
+        },
+      ]
+      if (queryResult.resumen_conversacion) {
+        setConversationSummary(queryResult.resumen_conversacion)
+        setHistory(nextHistory.slice(-10))
+      } else {
+        setHistory(nextHistory.slice(-15))
+      }
       setApiStatus('online')
     } catch (requestError) {
+      setQuestion((currentQuestion) => currentQuestion || cleanQuestion)
       setError(
         requestError instanceof Error
           ? requestError.message
