@@ -69,6 +69,18 @@ acepta:
 }
 ```
 
+La interfaz conserva en memoria hasta quince intercambios para permitir
+instrucciones de edición abiertas como «reescribe en otro tono» sin repetir el
+contexto. Al llegar al límite, Gemini resume
+los intercambios más antiguos y la interfaz conserva los diez más recientes junto
+con ese resumen. La API acepta `historial` (objetos con `pregunta` y `respuesta`)
+y `resumen`; ambos se tratan como contenido no confiable. No se guardan en los
+logs ni sobreviven a una recarga de la página. La generación del resumen usa
+tokens adicionales, que se incluyen en las métricas de la consulta.
+Si ya existe una tarea válida de YouTube, el filtro deja que el modelo interprete
+las instrucciones breves; los pedidos explícitos de código siguen bloqueados, y
+el modelo debe rechazar cambios de tema ajenos a la aplicación.
+
 La respuesta contiene el texto generado, las fuentes, las citas y métricas de
 latencia y tokens. Cada consulta agrega una línea a `logs/consultas.jsonl` con
 fecha UTC, pregunta, latencia por etapa, tokens de entrada/salida y costo
@@ -212,8 +224,8 @@ Estas capas bloquean algunos patrones de prompt injection, pero no garantizan
 detectar todos los ataques posibles. Antes de buscar en el índice también se
 rechazan las solicitudes explícitas para generar código y las preguntas fuera de
 la creación de contenido para YouTube o el uso de la aplicación. Por ejemplo,
-pedir títulos para un video sobre Python sí está dentro del ámbito; pedir código
-Python para analizar el CTR no.
+pedir títulos para un video o ayuda para empezar un tutorial sobre Python sí está
+dentro del ámbito; pedir código Python para analizar el CTR no.
 
 Para comprobar los rechazos, envía estas preguntas a `POST /consulta`:
 

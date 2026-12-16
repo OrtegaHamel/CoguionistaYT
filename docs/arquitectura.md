@@ -46,16 +46,16 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A[POST /consulta] --> B[Validar entrada con Pydantic]
-    B -->     C[Detectar patrones de prompt injection]
+    A[POST /consulta + resumen e historial opcionales] --> B[Validar entrada y limitar historial]
+    B --> C[Detectar patrones de prompt injection]
     C -->|Sospechosa| X[Responder 400 sin buscar ni llamar al LLM]
-    C -->|Aceptada| D[Validar ámbito y detectar solicitudes de código]
-    D -->|Código o fuera de ámbito| Y[Responder 400 sin buscar ni llamar al LLM]
-    D -->|Dentro del ámbito| E[Recuperar k fragmentos de Chroma]
+    C -->|Aceptada| D[Validar código y detectar contexto previo de YouTube]
+    D -->|Código o sin ámbito ni contexto previo| Y[Responder 400 sin buscar ni llamar al LLM]
+    D -->|Dentro del ámbito o con contexto previo| E[Recuperar k fragmentos con resumen y preguntas previas]
     E --> F[Descartar fragmentos sospechosos]
     F --> G{¿Quedan fragmentos confiables?}
     G -->|No| H[Responder sin información suficiente]
-    G -->|Sí| I[Formatear contexto y citas]
+    G -->|Sí| I[Formatear contexto, resumen, historial y citas]
     I --> J[Construir mensajes system y human]
     J --> K[Invocar Gemini]
     K --> L[Devolver respuesta, fuentes, citas y métricas]
@@ -157,12 +157,24 @@ vigentes. La estimación no incluye el costo de embeddings.
 La pregunta se valida antes de la búsqueda: primero se buscan patrones conocidos
 de prompt injection, luego se rechazan solicitudes explícitas para generar código
 y consultas que no mencionan el dominio de YouTube ni el uso de la aplicación.
+Se consideran formatos de contenido los videos, tutoriales, cursos y guiones,
+incluso cuando su tema sea programación.
 Los documentos recuperados se vuelven a filtrar antes de construir el prompt.
 Además, el prompt mantiene separados los roles `system` y `human`, delimita el
 contexto y refuerza el ámbito permitido. Estas comprobaciones son heurísticas:
 pueden no detectar formulaciones nuevas ni determinar perfectamente la intención.
 Una petición de contenido para un video sobre programación sigue estando dentro
-del ámbito; generar código fuente no.
+del ámbito; generar código fuente no. La interfaz conserva hasta quince intercambios recientes. Al alcanzar ese límite,
+el backend resume los seis más antiguos y devuelve el resumen actualizado junto
+con la respuesta; la interfaz conserva ese resumen y los diez intercambios más
+recientes. Esto permite instrucciones abiertas como «reescribe en otro tono» sin
+enumerar cada verbo u objeto editorial. Si el historial o resumen contiene una
+pregunta previa dentro del dominio, la solicitud pasa al modelo con el contexto
+completo; las instrucciones explícitas de código se bloquean antes de ese punto.
+El prompt ordena rechazar cambios explícitos a temas ajenos. El resumen y el historial se limitan,
+escapan antes de insertarse en el prompt y se tratan como datos no confiables; no
+se persisten ni se incluyen en el registro JSONL. La llamada de resumen usa tokens
+adicionales, sumados a las métricas y al costo estimado de la consulta.
 
 Las pruebas de `tests/test_rag.py` usan recuperadores y modelos simulados, por lo
 que no consumen la API de Gemini. La integración real se puede validar con el

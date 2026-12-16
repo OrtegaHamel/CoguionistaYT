@@ -30,18 +30,48 @@ class VectorStoreFalso:
     def __init__(self, documentos):
         self.documentos = documentos
         self.k_consultado = None
+        self.pregunta_consultada = None
 
     def as_retriever(self, search_type, search_kwargs):
         self.k_consultado = search_kwargs["k"]
-        return SimpleNamespace(invoke=lambda pregunta: self.documentos)
+
+        def invoke(pregunta):
+            self.pregunta_consultada = pregunta
+            return self.documentos
+
+        return SimpleNamespace(invoke=invoke)
 
 
 class ModeloFalso:
     def __init__(self):
         self.llamadas = 0
+        self.ultimo_prompt = None
 
     def invoke(self, prompt):
         self.llamadas += 1
+        self.ultimo_prompt = prompt
+        return SimpleNamespace(
+            content="Prueba con un gancho concreto [1].",
+            usage_metadata={"input_tokens": 40, "output_tokens": 10, "total_tokens": 50},
+        )
+
+
+class ModeloConResumen(ModeloFalso):
+    def invoke(self, prompt):
+        self.llamadas += 1
+        self.ultimo_prompt = prompt
+        if "Resume el contexto útil" in prompt.messages[0].content:
+            return SimpleNamespace(
+                content=(
+                    "Tutorial de Python para principiantes; se eligió un enfoque "
+                    "paso a paso."
+                ),
+                usage_metadata={
+                    "input_tokens": 8,
+                    "output_tokens": 5,
+                    "total_tokens": 13,
+                },
+            )
         return SimpleNamespace(
             content="Prueba con un gancho concreto [1].",
             usage_metadata={"input_tokens": 40, "output_tokens": 10, "total_tokens": 50},
@@ -79,12 +109,16 @@ def test_prompt_langchain_separa_roles_system_y_human():
     assert isinstance(PROMPT_RAG, ChatPromptTemplate)
 
     mensajes = PROMPT_RAG.format_messages(
+        resumen="",
+        historial="[]",
         contexto="[1] (titulos.txt) Un título claro comunica el tema.",
         pregunta="¿Cómo escribir un título?",
     )
 
     assert [mensaje.type for mensaje in mensajes] == ["system", "human"]
     assert "Cita la fuente" in mensajes[0].content
+    assert "<resumen_conversacion>" in mensajes[1].content
+    assert "<historial_anterior>" in mensajes[1].content
     assert "<contexto>" in mensajes[1].content
     assert "¿Cómo escribir un título?" in mensajes[1].content
 
@@ -258,7 +292,9 @@ def test_bloquea_codigo_y_consultas_fuera_de_ambito_sin_buscar(pregunta):
     "pregunta",
     [
         "Dame tres títulos para un video sobre Python.",
+        "Quiero tres opciones de títulos para un video sobre escribir código en Python.",
         "Escribe un guion para un video sobre cómo programar en Python.",
+        "¿Cómo debería empezar un tutorial sobre Python para principiantes?",
         "¿Cómo uso las sugerencias de esta aplicación?",
         "¿Puedes explicarme la función de las sugerencias de esta aplicación?",
     ],
@@ -280,6 +316,215 @@ def test_permite_contenido_de_youtube_y_preguntas_sobre_la_aplicacion(pregunta):
     resultado = servicio.consultar(pregunta)
 
     assert resultado["respuesta"] == "Prueba con un gancho concreto [1]."
+
+
+@pytest.mark.parametrize(
+    "seguimiento",
+    [
+        "Desarrolla la opción B",
+        "La primera opción",
+        "Desarrolle la introducción",
+        "Ajusta el desarrollo",
+        "Modifica el bloque 2",
+        "Reescribe en otro tono",
+        "Planifica el desarrollo del contenido",
+    ],
+)
+def test_seguimiento_usa_historial_y_no_se_confunde_con_fuera_de_ambito(
+    seguimiento,
+):
+    historial = [
+        (
+            "¿Cómo debería empezar un tutorial sobre Python para principiantes?",
+            "Opción A: comenzar con conceptos básicos. Opción B: presentar un "
+            "proyecto sencillo y explicar cada paso.",
+        )
+    ]
+    vector_store = VectorStoreFalso(
+        [
+            Document(
+                page_content="Un tutorial debe mantener una secuencia clara.",
+                metadata={"fuente": "estructura.txt"},
+            )
+        ]
+    )
+    modelo = ModeloFalso()
+    servicio = ServicioRAG(vector_store, modelo, registrar=False)
+
+    resultado = servicio.consultar(
+        seguimiento,
+        historial=historial,
+    )
+
+    assert resultado["respuesta"] == "Prueba con un gancho concreto [1]."
+    assert vector_store.pregunta_consultada == (
+        f"{historial[0][0]}\n{seguimiento}"
+    )
+    assert "Opción B: presentar un proyecto sencillo" in (
+        modelo.ultimo_prompt.messages[1].content
+    )
+
+
+def test_bloquea_seguimiento_sin_historial_valido():
+    modelo = ModeloFalso()
+    vector_store = VectorStoreFalso([])
+    servicio = ServicioRAG(vector_store, modelo, registrar=False)
+
+    with pytest.raises(ConsultaFueraDeAlcanceError):
+        servicio.consultar("Desarrolla la opción B")
+
+    assert vector_store.k_consultado is None
+    assert modelo.llamadas == 0
+
+
+def test_pregunta_ajena_con_historial_llega_al_modelo_con_regla_de_ambito():
+    modelo = ModeloFalso()
+    servicio = ServicioRAG(
+        VectorStoreFalso(
+            [
+                Document(
+                    page_content="Una secuencia clara facilita seguir un tutorial.",
+                    metadata={"fuente": "estructura.txt"},
+                )
+            ]
+        ),
+        modelo,
+        registrar=False,
+    )
+    historial = [
+        ("Quiero un guion para YouTube.", "Opción elegida: tutorial paso a paso.")
+    ]
+
+    servicio.consultar("¿Cuál es la capital de Francia?", historial=historial)
+
+    assert modelo.llamadas == 1
+    assert "Si cambia explícitamente a un tema ajeno, recházalo" in (
+        modelo.ultimo_prompt.messages[0].content
+    )
+
+
+def test_bloquea_peticion_de_codigo_aunque_haya_historial_valido():
+    servicio = ServicioRAG(
+        VectorStoreFalso([]),
+        ModeloFalso(),
+        registrar=False,
+    )
+    historial = [
+        ("Quiero un guion para YouTube.", "Opción elegida: tutorial paso a paso.")
+    ]
+
+    with pytest.raises(ConsultaFueraDeAlcanceError):
+        servicio.consultar("Reescribe el código en Python", historial=historial)
+
+
+def test_permite_planificar_el_contenido_en_una_tercera_interaccion():
+    historial = [
+        (
+            "Quiero tres opciones de títulos para un video sobre escribir código "
+            "en Python.",
+            "Opción 1: empezar con un reto sencillo. Opción 2: explicar los "
+            "fundamentos con ejemplos.",
+        ),
+        (
+            "La primera opción",
+            "Podrías abrir con un pequeño reto y presentar el objetivo.",
+        ),
+    ]
+    servicio = ServicioRAG(
+        VectorStoreFalso(
+            [
+                Document(
+                    page_content="Organiza el contenido en una secuencia clara.",
+                    metadata={"fuente": "estructura.txt"},
+                )
+            ]
+        ),
+        ModeloFalso(),
+        registrar=False,
+    )
+
+    resultado = servicio.consultar(
+        "Planifica el desarrollo del contenido",
+        historial=historial,
+    )
+
+    assert resultado["respuesta"] == "Prueba con un gancho concreto [1]."
+
+
+def test_permite_ajustar_el_desarrollo_con_historial_de_varios_turnos():
+    historial = [
+        (
+            "Quiero tres opciones de títulos para un video sobre escribir código "
+            "en Python.",
+            "Opción elegida: comenzar con un proyecto sencillo.",
+        ),
+        (
+            "Desarrolla la primera opción",
+            "Introducción y pasos para presentar el proyecto.",
+        ),
+        (
+            "Planifica el desarrollo del contenido",
+            "Estructura en tres partes con ejemplos para principiantes.",
+        ),
+    ]
+    servicio = ServicioRAG(
+        VectorStoreFalso(
+            [
+                Document(
+                    page_content="Organiza el contenido en una secuencia clara.",
+                    metadata={"fuente": "estructura.txt"},
+                )
+            ]
+        ),
+        ModeloFalso(),
+        registrar=False,
+    )
+
+    resultado = servicio.consultar(
+        "Ajusta el desarrollo",
+        historial=historial,
+    )
+
+    assert resultado["respuesta"] == "Prueba con un gancho concreto [1]."
+
+
+def test_resume_turnos_antiguos_y_conserva_los_diez_recientes():
+    historial = [
+        ("Quiero un tutorial de Python para principiantes.", "Opción elegida: proyecto práctico."),
+        *[
+            (f"Desarrolla la sección {indice}.", f"Decisión de la sección {indice}.")
+            for indice in range(2, 16)
+        ],
+    ]
+    vector_store = VectorStoreFalso(
+        [
+            Document(
+                page_content="Una secuencia clara facilita seguir un tutorial.",
+                metadata={"fuente": "estructura.txt"},
+            )
+        ]
+    )
+    modelo = ModeloConResumen()
+    servicio = ServicioRAG(vector_store, modelo, registrar=False)
+
+    resultado = servicio.consultar(
+        "Planifica el desarrollo del contenido",
+        historial=historial,
+    )
+
+    assert resultado["resumen_conversacion"] == (
+        "Tutorial de Python para principiantes; se eligió un enfoque paso a paso."
+    )
+    assert modelo.llamadas == 2
+    assert "resumen" in resultado["metricas"]["tiempo_ms"]
+    assert resultado["metricas"]["tokens"] == {
+        "entrada": 48,
+        "salida": 15,
+        "total": 63,
+    }
+    assert "Tutorial de Python para principiantes" in vector_store.pregunta_consultada
+    assert "Desarrolla la sección 15." in vector_store.pregunta_consultada
+    assert "Decisión de la sección 2." not in modelo.ultimo_prompt.messages[1].content
 
 
 def test_descarta_documento_inseguro_y_usa_respuesta_sin_contexto():
@@ -332,6 +577,24 @@ def test_api_responde_contrato_y_formato_de_error():
                 "/consulta",
                 json={"pregunta": "¿Quién ganó el último mundial de fútbol?"},
             )
+            seguimiento = cliente.post(
+                "/consulta",
+                json={
+                    "pregunta": "La primera opción",
+                    "historial": [
+                        {
+                            "pregunta": (
+                                "¿Cómo debería empezar un tutorial sobre Python "
+                                "para principiantes?"
+                            ),
+                            "respuesta": (
+                                "Opción A: conceptos básicos. "
+                                "Opción B: un proyecto sencillo."
+                            ),
+                        }
+                    ],
+                },
+            )
     finally:
         app.dependency_overrides.clear()
 
@@ -346,6 +609,52 @@ def test_api_responde_contrato_y_formato_de_error():
     assert codigo.json()["codigo"] == "consulta_fuera_de_alcance"
     assert fuera_de_alcance.status_code == 400
     assert fuera_de_alcance.json()["codigo"] == "consulta_fuera_de_alcance"
+    assert seguimiento.status_code == 200
+
+
+def test_api_devuelve_resumen_actualizado_al_compactar_historial():
+    servicio = ServicioRAG(
+        VectorStoreFalso(
+            [
+                Document(
+                    page_content="Una secuencia clara facilita seguir un tutorial.",
+                    metadata={"fuente": "estructura.txt"},
+                )
+            ]
+        ),
+        ModeloConResumen(),
+        registrar=False,
+    )
+    historial = [
+        {
+            "pregunta": "Quiero un tutorial de Python para principiantes.",
+            "respuesta": "Opción elegida: proyecto práctico.",
+        },
+        *[
+            {
+                "pregunta": f"Desarrolla la sección {indice}.",
+                "respuesta": f"Decisión de la sección {indice}.",
+            }
+            for indice in range(2, 16)
+        ],
+    ]
+    app.dependency_overrides[obtener_rag] = lambda: servicio
+    try:
+        with TestClient(app) as cliente:
+            respuesta = cliente.post(
+                "/consulta",
+                json={
+                    "pregunta": "Planifica el desarrollo del contenido",
+                    "historial": historial,
+                },
+            )
+    finally:
+        app.dependency_overrides.clear()
+
+    assert respuesta.status_code == 200
+    assert respuesta.json()["resumen_conversacion"] == (
+        "Tutorial de Python para principiantes; se eligió un enfoque paso a paso."
+    )
 
 
 def test_api_permite_origenes_del_frontend_en_cors():

@@ -1,6 +1,11 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class TurnoConversacion(BaseModel):
+    pregunta: str = Field(min_length=3, max_length=500)
+    respuesta: str = Field(max_length=4000)
+
+
 class Consulta(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -15,6 +20,16 @@ class Consulta(BaseModel):
         ge=1,
         le=8,
         description="Cantidad de fragmentos a recuperar.",
+    )
+    historial: list[TurnoConversacion] = Field(
+        default_factory=list,
+        max_length=15,
+        description="Hasta quince intercambios recientes de esta conversación.",
+    )
+    resumen: str = Field(
+        default="",
+        max_length=2000,
+        description="Resumen acumulado de los intercambios anteriores.",
     )
 
 
@@ -39,6 +54,7 @@ class Respuesta(BaseModel):
     fuentes: list[str]
     citas: list[Cita]
     metricas: Metricas
+    resumen_conversacion: str | None = None
 
 
 class CampoError(BaseModel):

@@ -55,4 +55,12 @@ def consulta(
     datos: Consulta,
     rag: Annotated[ServicioRAG, Depends(obtener_rag)],
 ):
-    return rag.consultar(datos.pregunta, k=datos.k)
+    historial = [
+        (turno.pregunta, turno.respuesta) for turno in datos.historial
+    ]
+    return rag.consultar(
+        datos.pregunta,
+        k=datos.k,
+        historial=historial,
+        resumen=datos.resumen,
+    )
